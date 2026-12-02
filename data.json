@@ -96,12 +96,48 @@
     },
     {
      "name": "الموقع الرسمي",
+ "updated": "2026-12-02T21:10:00+02:00",
+ "updated_label": "٢ ديسمبر ٢٠٢٦ - ٩:٣٥ م (القاهرة)",
+ "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
+ "goatcounter": {
+  "total_visits": 143,
+  "scope": "كل المواقع على github.io"
+ },
+ "groups": [
+  {
+   "name": "المتاجر والخدمات",
+   "sites": [
+    {
+     "name": "المتجر الإنجليزي",
+     "url": "https://en.arabiccontracts.com",
+     "status": "up",
+     "visits": null,
+     "pages": null,
+     "progress": "٧ دبابيس بنترست تشير له · طلب CheckShop قيد المراجعة",
+     "pct": 45,
+     "counter": "on"
+    },
+    {
+     "name": "المتجر العربي (github.io)",
+     "url": "https://contract-attorney-site.github.io/contract-templates-ar/",
+     "status": "up",
+     "visits": 143,
+     "visits_note": "إجمالي عدّاد github.io",
+     "pages": 12,
+     "pages_note": "في خريطة الموقع",
+     "progress": "خريطة الموقع منشورة · ١٢ صفحة",
+     "pct": 60,
+     "counter": "on"
+    },
+    {
+     "name": "الموقع الرسمي",
      "url": "https://www.contract-attorney.net/ar",
      "status": "up",
      "visits": null,
      "pages": null,
      "progress": "يعمل لكنه بطيء الاستجابة (≈١١ ثانية)",
-     "pct": 40
+     "pct": 40,
+     "counter": "none"
     },
     {
      "name": "مدونة نماذج عقود جاهزة",
@@ -110,7 +146,8 @@
      "visits": null,
      "pages": null,
      "progress": "آخر نشر ١ ديسمبر",
-     "pct": 35
+     "pct": 35,
+     "counter": "on"
     }
    ],
    "visits": 143,
@@ -127,7 +164,8 @@
      "visits": null,
      "pages": null,
      "progress": "آخر نشر ٢٨ سبتمبر",
-     "pct": 30
+     "pct": 30,
+     "counter": "on"
     },
     {
      "name": "بنود العقود",
@@ -136,7 +174,8 @@
      "visits": null,
      "pages": null,
      "progress": "يعمل",
-     "pct": 25
+     "pct": 25,
+     "counter": "on"
     },
     {
      "name": "مدونة ووردبريس",
@@ -145,7 +184,8 @@
      "visits": null,
      "pages": null,
      "progress": "يعمل",
-     "pct": 25
+     "pct": 25,
+     "counter": "none"
     },
     {
      "name": "مدونات github.io (المكتبة والأدلة)",
@@ -156,7 +196,8 @@
      "pages": 12,
      "pages_note": "في خريطة الموقع",
      "progress": "٨ من ٨ صفحات مفحوصة تعمل",
-     "pct": 55
+     "pct": 55,
+     "counter": "on"
     }
    ],
    "visits": 143,
@@ -173,7 +214,8 @@
      "visits": null,
      "pages": null,
      "progress": "آخر نشر ٣٠ نوفمبر",
-     "pct": 30
+     "pct": 30,
+     "counter": "none"
     }
    ],
    "visits": null,
@@ -189,7 +231,8 @@
      "visits": null,
      "pages": null,
      "progress": "أول دليل منشور ٢ ديسمبر",
-     "pct": 15
+     "pct": 15,
+     "counter": "none"
     },
     {
      "name": "مخالب وشوارب",
@@ -198,7 +241,8 @@
      "visits": null,
      "pages": null,
      "progress": "أول دليل منشور ٢ ديسمبر",
-     "pct": 15
+     "pct": 15,
+     "counter": "none"
     }
    ],
    "visits": null,
@@ -215,7 +259,8 @@
      "pages": 7,
      "pages_note": "دبابيس",
      "progress": "٧ دبابيس حية",
-     "pct": 50
+     "pct": 50,
+     "counter": "none"
     },
     {
      "name": "Substack",
@@ -224,7 +269,8 @@
      "visits": null,
      "pages": null,
      "progress": "يعمل",
-     "pct": 20
+     "pct": 20,
+     "counter": "none"
     },
     {
      "name": "X @contractattorny",
@@ -233,7 +279,8 @@
      "visits": null,
      "pages": null,
      "progress": "الصفحة تفتح · تسجيل المتجر ينتظرك",
-     "pct": 25
+     "pct": 25,
+     "counter": "none"
     },
     {
      "name": "إنستغرام",
@@ -242,7 +289,8 @@
      "visits": null,
      "pages": null,
      "progress": "الصفحة تفتح",
-     "pct": 20
+     "pct": 20,
+     "counter": "none"
     },
     {
      "name": "تيك توك",
@@ -251,7 +299,8 @@
      "visits": null,
      "pages": null,
      "progress": "الصفحة تفتح",
-     "pct": 15
+     "pct": 15,
+     "counter": "none"
     }
    ],
    "visits": null,
