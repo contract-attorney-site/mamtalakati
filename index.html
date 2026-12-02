@@ -29,23 +29,24 @@ main{padding:18px}h2{font-size:17px;margin:24px 0 10px;color:var(--gold)}
 footer{padding:20px 18px 40px;color:var(--mut);font-size:12px;text-align:center}
 </style></head><body>
 <header><div class="wrap"><h1>ممتلكاتي</h1><div class="sub" id="upd"></div>
-<div class="sum"><div><b id="s1">-</b><span>مواقع وحسابات</span></div><div><b id="s2">-</b><span>تعمل الآن</span></div><div><b id="s3">-</b><span>زيارات حقيقية</span></div></div></div></header>
+<button id="rf" style="margin-top:12px;background:var(--gold);color:#0d1b2a;border:0;border-radius:99px;padding:6px 18px;font-family:inherit;font-weight:700">تحديث الآن</button><div class="sum"><div><b id="s1">-</b><span>مواقع وحسابات</span></div><div><b id="s2">-</b><span>تعمل الآن</span></div><div><b id="s3">-</b><span>زيارات حقيقية</span></div></div></div></header>
 <main><div class="wrap" id="root"></div></main>
 <footer>الأرقام حقيقية فقط. "لا بيانات" تعني عدم وجود عدّاد أو مصدر موثوق بعد.<br id="n"></footer>
 <script>
-fetch('data.json').then(r=>r.json()).then(d=>{
- document.getElementById('upd').textContent='آخر فحص: '+d.updated_label;
- const vv=x=>x==null?-1:x;
+function load(){fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{window._d=d;
+ document.getElementById('upd').textContent='آخر تحديث للبيانات: '+d.updated_label+' · فُتحت الصفحة: '+new Date().toLocaleTimeString('ar-EG');
+ const L=a=>a&&a.length?a.join('<br>'):'لا شيء';const vv=x=>x==null?-1:x;
  d.groups.forEach(g=>g.sites.sort((a,b)=>vv(b.visits)-vv(a.visits)));d.groups.sort((a,b)=>vv(b.visits)-vv(a.visits));
  let all=d.groups.flatMap(g=>g.sites);
  s1.textContent=all.length;s2.textContent=all.filter(s=>s.status==='up').length;s3.textContent=d.goatcounter.total_visits;
- const gr=(d,n)=>{const H=d.history,last=H[H.length-1],now=new Date(last.date);const one=days=>{const t=H.filter(x=>(now-new Date(x.date))/864e5>=days).pop();if(!t||t.projects[n]==null||last.projects[n]==null)return 'لا بيانات بعد';const a=t.projects[n],b=last.projects[n];return a? (((b-a)/a*100).toFixed(0)+'%'):'+'+(b-a)};return one(1)+' / '+one(7)+' / '+one(30)};
+ const gr=(d,n)=>{const H=d.history,last=H[H.length-1],now=new Date(last.t);const one=days=>{const t=H.filter(x=>(now-new Date(x.t))/864e5>=days).pop();if(!t||t.projects[n]==null||last.projects[n]==null)return 'لا بيانات بعد';const a=t.projects[n],b=last.projects[n];return a?((b-a)/a*100).toFixed(0)+'%':'+'+(b-a)};return one(1)+' / '+one(7)+' / '+one(30)};
  const f=(v,n)=>v==null?'<b class="nd">لا بيانات</b>':'<b>'+v+'</b>'+(n?n:'');
  const rk=all.slice().sort((a,b)=>vv(b.visits)-vv(a.visits));
  const rank='<div class="sec"><h2>ترتيب الظهور (بحسب الزيارات الحقيقية)</h2><div class="card">'+rk.map((s,i)=>'<div class="top" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>'+(s.visits==null?'-':(i+1))+'. '+s.name+'</span><span class="badge '+(s.visits==null?'':'up')+'">'+(s.visits==null?(s.counter==='on'?'عدّاد مثبت، بانتظار الزيارات':'لا بيانات'):s.visits)+'</span></div>').join('')+'</div></div>';
- root.innerHTML=rank+d.groups.map(g=>'<div class="sec"><h2>'+g.name+'</h2><div class="psum"><div>الزيارات<b class="n">'+(g.visits==null?'لا بيانات':g.visits)+'</b>'+(g.visits_note||'')+'</div><div>النمو (يوم / أسبوع / شهر)<b>'+gr(d,g.name)+'</b></div><div>مستوى الظهور<b>'+g.vis+'</b></div></div><div class="grid">'+g.sites.map(s=>
+ root.innerHTML=rank+d.groups.map(g=>'<div class="sec"><h2>'+g.name+'</h2><div class="psum"><div>الزيارات<b class="n">'+(g.visits==null?'لا بيانات':g.visits)+'</b>'+(g.visits_note||'')+'</div><div>النمو (يوم / أسبوع / شهر)<b>'+gr(d,g.name)+'</b></div><div>مستوى الظهور<b>'+g.vis+'</b></div></div><div class="psum"><div>مطلوب منك<b>'+L(g.needs)+'</b></div><div>متوقف<b>'+L(g.stopped)+'</b></div><div>قيد العمل<b>'+L(g.doing)+'</b></div></div><div class="grid">'+g.sites.map(s=>
  '<div class="card"><div class="top"><a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+'</a><span class="badge '+s.status+'">'+(s.status==='up'?'يعمل':'متوقف')+'</span></div>'+
  '<div class="stats"><div>الزيارات'+f(s.visits,s.visits_note?'<small>'+s.visits_note+'</small>':'')+'</div><div>صفحات'+f(s.pages,s.pages_note?'<small>'+s.pages_note+'</small>':'')+'</div></div>'+
  '<div class="pr">'+s.progress+'</div><div class="bar"><i style="width:'+s.pct+'%"></i></div></div>').join('')+'</div></div>').join('');
-});
+});}
+load();setInterval(load,300000);document.getElementById('rf').onclick=load;
 </script></body></html>
