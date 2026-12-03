@@ -95,7 +95,7 @@ body.present{font-size:120%}
 .dimmed{opacity:.45;filter:saturate(.6)}
 .warnline span{color:#f0c98a}
 .cd{font-variant-numeric:tabular-nums}
-</style></head><body>
+</style><link rel="stylesheet" href="ops_extra.css"></head><body>
 <header><div class="wrap"><h1>غرفة العمليات</h1><div class="sub" id="upd"></div>
 <button id="rf">تحديث الآن</button> <button id="pdfbtn">تصدير تقرير PDF</button> <button id="themebtn" class="hbtn">☀️/🌙</button> <button id="presentbtn" class="hbtn">عرض تقديمي</button> <button id="soundbtn" class="hbtn">🔕</button> <input id="searchbox" placeholder="بحث سريع في الغرفة…"><div class="sum"><div><b id="s1">-</b><span>مواقع وحسابات</span></div><div><b id="s2">-</b><span>تعمل الآن</span></div><div><b id="s3">-</b><span>زيارات حقيقية</span></div></div>
 <div class="sum2"><div id="devbox"></div><div id="earnbox"></div></div></div></header>
@@ -243,4 +243,4 @@ document.getElementById('soundbtn').onclick=function(){const on=localStorage.get
 document.getElementById('soundbtn').textContent=localStorage.getItem('ops-sound')==='on'?'🔔':'🔕';
 if((window._d&&(window._d.first_sale||window._d.refund))&&localStorage.getItem('ops-sound')==='on'){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=.08;o.start();setTimeout(()=>o.stop(),400)}catch(e){}}
 const sb=document.getElementById('searchbox');sb.addEventListener('input',()=>{const q=sb.value.trim();document.querySelectorAll('main .card').forEach(c=>{c.style.display=(!q||c.textContent.includes(q))?'':'none'});document.querySelectorAll('main .sec').forEach(s=>{const cards=[...s.querySelectorAll('.card')];s.style.display=(!q||cards.some(c=>c.style.display!=='none')||s.querySelector('h2').textContent.includes(q))?'':'none'})});
-</script></body></html>
+</script><script src="ops_extra.js"></script></body></html>
