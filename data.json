@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T03:42:42+02:00",
-  "updated_label": "2026-12-03 03:42 (القاهرة)",
+  "updated": "2026-12-03T03:47:52+02:00",
+  "updated_label": "2026-12-03 03:47 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
     "total_visits": 244,
@@ -39,19 +39,6 @@
           "month": 21,
           "earnings": 0,
           "earnings_note": "عبر Payhip"
-        },
-        {
-          "name": "الموقع الرسمي",
-          "url": "https://www.contract-attorney.net/ar",
-          "status": "up",
-          "visits": null,
-          "pages": null,
-          "progress": "يعمل لكنه بطيء الاستجابة · الاستضافة لدى طرف خارجي (لا عدّاد متاح)",
-          "pct": 40,
-          "counter": "none",
-          "day": null,
-          "month": null,
-          "earnings": 0
         },
         {
           "name": "مدونة نماذج عقود جاهزة",
@@ -130,20 +117,6 @@
           "visits_note": "عدّاد مستقل (مؤكد)",
           "day": 10,
           "month": 16,
-          "earnings": 0,
-          "earnings_note": "إعلانات غير مفعّلة بعد"
-        },
-        {
-          "name": "مدونة ووردبريس",
-          "url": "https://contactattorney.wordpress.com/",
-          "status": "up",
-          "visits": null,
-          "pages": null,
-          "progress": "لا عدّاد: يحتاج دخولك إلى ووردبريس",
-          "pct": 25,
-          "counter": "blocked",
-          "day": null,
-          "month": null,
           "earnings": 0,
           "earnings_note": "إعلانات غير مفعّلة بعد"
         },
@@ -620,31 +593,55 @@
         "المستثمر الصغير": 3,
         "مدونات القطط والكلاب": 6
       }
+    },
+    {
+      "t": "2026-12-03T03:47:52+02:00",
+      "verified": true,
+      "total": 244,
+      "sites": {
+        "المتجر الإنجليزي": 7,
+        "المتجر العربي": 21,
+        "مدونة نماذج عقود جاهزة": 11,
+        "محامي عقود للسعودية": 29,
+        "محام عقود (articles.arabiccontracts.com)": 24,
+        "بنود العقود": 16,
+        "مدونات github.io (المكتبة والأدلة)": 109,
+        "مدونة محامي عقود": 18,
+        "المستثمر الصغير": 3,
+        "Paws and Whiskers Guide": 3,
+        "مخالب وشوارب": 3
+      },
+      "projects": {
+        "المتاجر والخدمات": 68,
+        "المدونات القانونية": 167,
+        "المستثمر الصغير": 3,
+        "مدونات القطط والكلاب": 6
+      }
     }
   ],
   "development": {
-    "pct": 78,
+    "pct": 84,
     "method": "متوسط نسب إنجاز خمسة مكونات",
     "parts": [
       {
         "label": "مواقع لايف",
-        "have": 13,
-        "total": 13
+        "have": 11,
+        "total": 11
       },
       {
         "label": "عدّادات زيارات مركّبة",
         "have": 10,
-        "total": 13
+        "total": 11
       },
       {
         "label": "مفهرسة في Search Console (مؤكد)",
         "have": 3,
-        "total": 13
+        "total": 11
       },
       {
         "label": "مدونات نشطة بنشر مؤكد",
         "have": 8,
-        "total": 9
+        "total": 8
       },
       {
         "label": "متاجر تعمل بمنتجات منشورة",
