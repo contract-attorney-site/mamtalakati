@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T05:37:56+02:00",
-  "updated_label": "2026-12-03 05:37 (القاهرة)",
+  "updated": "2026-12-03T05:39:44+02:00",
+  "updated_label": "2026-12-03 05:39 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
     "total_visits": 267,
@@ -857,35 +857,45 @@
   "top_pages": [
     {
       "path": "/",
-      "label": "الرئيسية (github.io)",
-      "visits": 21
+      "label": "الرئيسية (sa)",
+      "visits": 23
     },
     {
       "path": "/store-ar",
       "label": "المتجر العربي",
-      "visits": 19
+      "visits": 21
     },
     {
       "path": "/sa",
-      "label": "محامي عقود للسعودية",
+      "label": "صفحة السعودية",
       "visits": 13
+    },
+    {
+      "path": "/photo-editing-basics",
+      "label": "دليل تحرير الصور",
+      "visits": 13
+    },
+    {
+      "path": "/blog/defects-of-consent.html",
+      "label": "مقال عيوب الرضا",
+      "visits": 12
     }
   ],
   "referrers": [
     {
-      "name": "مباشر / غير معروف",
-      "visits": 136
+      "name": "غير معروف/مباشر",
+      "visits": 153
     },
     {
       "name": "Bing",
-      "visits": 39
+      "visits": 42
     },
     {
       "name": "Google",
       "visits": 32
     },
     {
-      "name": "t.co (تويتر)",
+      "name": "t.co (X)",
       "visits": 32
     },
     {
@@ -899,27 +909,27 @@
   ],
   "locations": [
     {
-      "name": "الولايات المتحدة",
-      "visits": 81
+      "name": "Egypt",
+      "visits": 91
     },
     {
-      "name": "مصر",
-      "visits": 73
+      "name": "US",
+      "visits": 83
     },
     {
-      "name": "السعودية",
+      "name": "Saudi Arabia",
       "visits": 39
     },
     {
-      "name": "هولندا",
+      "name": "Netherlands",
       "visits": 19
     },
     {
-      "name": "كندا",
+      "name": "Canada",
       "visits": 11
     },
     {
-      "name": "ألمانيا",
+      "name": "Germany",
       "visits": 6
     }
   ],
@@ -977,6 +987,51 @@
     {
       "site": "blog.arabiccontracts.com",
       "urls": 11
+    }
+  ],
+  "devices": {
+    "phones": 87,
+    "tablets": 30,
+    "computers": 149
+  },
+  "systems": [
+    {
+      "name": "Windows",
+      "visits": 142
+    },
+    {
+      "name": "iOS",
+      "visits": 46
+    },
+    {
+      "name": "Android",
+      "visits": 43
+    },
+    {
+      "name": "Linux",
+      "visits": 35
+    },
+    {
+      "name": "macOS",
+      "visits": 1
+    }
+  ],
+  "browsers": [
+    {
+      "name": "Chrome",
+      "visits": 220
+    },
+    {
+      "name": "غير معروف",
+      "visits": 25
+    },
+    {
+      "name": "Safari",
+      "visits": 21
+    },
+    {
+      "name": "Firefox",
+      "visits": 1
     }
   ]
 }
