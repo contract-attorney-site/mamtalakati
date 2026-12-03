@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T03:54:59+02:00",
-  "updated_label": "2026-12-03 03:54 (القاهرة)",
+  "updated": "2026-12-03T03:56:07+02:00",
+  "updated_label": "2026-12-03 03:56 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
     "total_visits": 244,
@@ -24,7 +24,7 @@
           "month": 7,
           "earnings": 0,
           "earnings_note": "عبر Payhip",
-          "products": 320,
+          "products": 8,
           "tasks": [
             "توحيد السعر النهائي (بانتظار الرقم المعتمد)"
           ],
@@ -45,7 +45,7 @@
           "month": 21,
           "earnings": 0,
           "earnings_note": "عبر Payhip",
-          "products": 320,
+          "products": 263,
           "tasks": [
             "توحيد السعر النهائي (بانتظار الرقم المعتمد)"
           ],
@@ -116,7 +116,7 @@
           "url": "https://abdelaziz55555.blogspot.com/",
           "status": "up",
           "visits": 24,
-          "pages": null,
+          "pages": 209,
           "progress": "نفس المدونة التي يحوّل لها abdelaziz55555.blogspot.com · عدّاد مثبت",
           "pct": 30,
           "counter": "on",
@@ -134,7 +134,7 @@
           "url": "https://saudi-contract-clauses.blogspot.com/",
           "status": "up",
           "visits": 16,
-          "pages": null,
+          "pages": 5,
           "progress": "يعمل",
           "pct": 25,
           "counter": "on",
@@ -153,7 +153,7 @@
           "status": "up",
           "visits": 109,
           "visits_note": "بلا مسار مميّز (يشمل الرئيسية)",
-          "pages": 12,
+          "pages": 46,
           "pages_note": "في خريطة الموقع",
           "progress": "٨ من ٨ صفحات مفحوصة تعمل",
           "pct": 55,
@@ -173,7 +173,7 @@
           "url": "https://blog.arabiccontracts.com/",
           "status": "up",
           "visits": 18,
-          "pages": 11,
+          "pages": 8,
           "pages_note": "في خريطة الموقع",
           "progress": "عدّاد مؤكد لصفحات المقالات",
           "pct": 35,
