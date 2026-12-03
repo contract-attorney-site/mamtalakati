@@ -554,7 +554,6 @@
  ],
  "income": {
   "payhip": {
-   "products": 320,
    "sales": 0,
    "revenue_usd": 0,
    "visits": null,
@@ -562,14 +561,7 @@
   }
  },
  "traffic": {
-  "goatcounter": {
-   "site": "mashroo1",
-   "total": 307,
-   "url": "https://mashroo1.goatcounter.com",
-   "today_views": 124,
-   "today_visitors": 29,
-   "as_of": "2026-12-03 14:02"
-  }
+  "note": "الأرقام تُقرأ من counts.json"
  },
  "agents": [
   {
