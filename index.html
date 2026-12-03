@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ممتلكاتي</title>
+<title>غرفة العمليات</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050b14;--card:rgba(13,27,42,.88);--line:#1d3350;--gold:#e6b450;--cyan:#4be1ff;--red:#ff4d5e;--txt:#eef3f8;--mut:#8fa9c4;--ok:#3ecf8e;--bad:#ff6b6b}
@@ -48,31 +48,93 @@ footer{padding:20px 18px 40px;color:var(--mut);font-size:12px;text-align:center}
 .u{color:var(--mut);font-size:11px;word-break:break-all;text-decoration:none;font-family:Orbitron,Cairo,sans-serif;letter-spacing:.3px}.u:hover{color:var(--cyan);text-decoration:underline}
 #rf{margin-top:12px;background:var(--gold);color:#0d1b2a;border:0;border-radius:99px;padding:6px 18px;font-family:inherit;font-weight:700;box-shadow:0 0 16px rgba(230,180,80,.35);cursor:pointer}
 #rf:hover{box-shadow:0 0 24px rgba(230,180,80,.55)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:10px}
+.chart i{flex:1;background:linear-gradient(180deg,var(--cyan),rgba(75,225,255,.15));border-radius:2px 2px 0 0;min-height:2px;box-shadow:0 0 6px rgba(75,225,255,.3)}
+.chartlbl{display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-top:4px;font-family:Orbitron,Cairo,sans-serif}
+.cols3{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.cols3{grid-template-columns:1fr 1fr 1fr}}
+.mini{font-size:12px;color:var(--mut);padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.mini b{color:var(--cyan);font-family:Orbitron,Cairo,sans-serif;font-weight:600;white-space:nowrap}
+.goalbar{height:10px;background:#0a1725;border-radius:9px;overflow:hidden;border:1px solid rgba(29,51,80,.8);margin-top:6px}
+.goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));box-shadow:0 0 10px rgba(75,225,255,.65)}
+.agent .role{font-size:12px;color:var(--mut);margin-top:4px}
+.agent .last{font-size:11px;color:var(--ok);margin-top:4px}
+.st-working{background:rgba(62,207,142,.12);color:var(--ok);border:1px solid rgba(62,207,142,.4)}
+.st-idle{background:rgba(143,169,196,.1);color:var(--mut);border:1px solid var(--line)}
+.st-stopped{background:rgba(255,77,94,.12);color:var(--bad);border:1px solid rgba(255,77,94,.4)}
+#notes{width:100%;min-height:90px;background:#0a1725;border:1px solid var(--line);border-radius:12px;color:var(--txt);font-family:inherit;padding:10px;font-size:14px;resize:vertical}
+#pdfbtn{background:transparent;color:var(--cyan);border:1px solid rgba(75,225,255,.5);border-radius:99px;padding:6px 18px;font-family:inherit;font-weight:700;cursor:pointer}
+#pdfbtn:hover{box-shadow:0 0 16px rgba(75,225,255,.35)}
+@media print{
+ body{background:#fff;color:#000}
+ header{background:#fff;border-bottom:2px solid #000;box-shadow:none}
+ .card,.sum div,.sum2>div,.psum div,.stats div{background:#fff;border:1px solid #999;box-shadow:none}
+ h1,h2,.sum b,.stats b,.gauge span,.earnread,.mini b,.kv b{color:#000;text-shadow:none}
+ .sub,.pr,.kv,.mini,.agent .role,.u,.chartlbl{color:#333}
+ #rf,#pdfbtn,#notes{display:none}
+ .chart i{background:#999;box-shadow:none}
+ .gauge{background:conic-gradient(#666 calc(var(--p)*1%),#ddd 0);box-shadow:none}
+ .gauge::before{background:#fff}
+ .card::before,.card::after{display:none}
+}
 </style></head><body>
-<header><div class="wrap"><h1>ممتلكاتي</h1><div class="sub" id="upd"></div>
-<button id="rf">تحديث الآن</button><div class="sum"><div><b id="s1">-</b><span>مواقع وحسابات</span></div><div><b id="s2">-</b><span>تعمل الآن</span></div><div><b id="s3">-</b><span>زيارات حقيقية</span></div></div>
+<header><div class="wrap"><h1>غرفة العمليات</h1><div class="sub" id="upd"></div>
+<button id="rf">تحديث الآن</button> <button id="pdfbtn">تصدير تقرير PDF</button><div class="sum"><div><b id="s1">-</b><span>مواقع وحسابات</span></div><div><b id="s2">-</b><span>تعمل الآن</span></div><div><b id="s3">-</b><span>زيارات حقيقية</span></div></div>
 <div class="sum2"><div id="devbox"></div><div id="earnbox"></div></div></div></header>
 <main><div class="wrap" id="root"></div></main>
 <footer>الأرقام حقيقية فقط. "لا بيانات" تعني عدم وجود عدّاد أو مصدر موثوق بعد.<br id="n"></footer>
 <script>
-function load(){fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{window._d=d;
+function load(){
+ Promise.all([
+  fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()),
+  fetch('agents.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>({agents:[]})),
+  fetch('suggestions.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>({suggestions:[]}))
+ ]).then(([d,ag,sg])=>{window._d=d;
  document.getElementById('upd').textContent='آخر تحديث للبيانات: '+d.updated_label+' · فُتحت الصفحة: '+new Date().toLocaleTimeString('ar-EG');
  const L=a=>a&&a.length?a.join('<br>'):'لا شيء';const vv=x=>x==null?-1:x;
- const u=s=>'<a class="u" href="'+s.url+'" target="_blank" rel="noopener" dir="ltr">'+s.url.replace(/^https?:\/\//,'')+'</a>';
  d.groups.forEach(g=>g.sites.sort((a,b)=>vv(b.visits)-vv(a.visits)));d.groups.sort((a,b)=>vv(b.visits)-vv(a.visits));
  const dev=d.development,earn=d.earnings;
  document.getElementById('devbox').innerHTML='<div class="devwrap"><div class="gauge" style="--p:'+dev.pct+'"><span>'+dev.pct+'%</span></div><div style="flex:1"><span style="font-size:13px;color:var(--mut)">مستوى التطور · '+dev.method+'</span><div class="kv">'+dev.parts.map(p=>p.label+': <b>'+p.have+'/'+p.total+'</b>').join('<br>')+'<br>'+dev.content_note+'</div></div></div>';
- document.getElementById('earnbox').innerHTML='<b class="earnread">$'+earn.total+'</b><span style="font-size:12px;color:var(--mut)">الأرباح (إجمالي المصادر)</span><div class="kv">'+earn.sources.map(x=>x.name+': <b>$'+x.amount+'</b>').join('<br>')+'<br>'+earn.note+'</div>';
+ document.getElementById('earnbox').innerHTML='<b class="earnread">$'+earn.total+'</b><span style="font-size:12px;color:var(--mut)">الأرباح (إجمالي المصادر)</span><div class="kv">'+earn.sources.map(x=>x.name+': <b>$'+x.amount+'</b>').join('<br>')+'مشتركو Ko-fi: <b>'+(d.kofi_subscribers==null?'—':d.kofi_subscribers)+'</b><br>'+earn.note+'</div>';
  let all=d.groups.flatMap(g=>g.sites);
  s1.textContent=all.length;s2.textContent=all.filter(s=>s.status==='up').length;s3.textContent=d.goatcounter.total_visits;
  const gr=(d,n)=>{const H=d.history,last=H[H.length-1],now=new Date(last.t);const one=days=>{const t=H.filter(x=>(now-new Date(x.t))/864e5>=days).pop();if(!t||t.projects[n]==null||last.projects[n]==null)return 'لا بيانات بعد';const a=t.projects[n],b=last.projects[n];return a?((b-a)/a*100).toFixed(0)+'%':'+'+(b-a)};return one(1)+' / '+one(7)+' / '+one(30)};
  const f=(v,n)=>v==null?'<b class="nd">لا بيانات</b>':'<b>'+v+'</b>'+(n?n:'');
+ const u=s=>'<a class="u" href="'+s.url+'" target="_blank" rel="noopener" dir="ltr">'+s.url.replace(/^https?:\/\//,'')+'</a>';
+ const sw=s=>{
+  if(s.sw) return s.sw;
+  const pos=[],neg=[];
+  if(s.counter==='on')pos.push('عدّاد مؤكد');else neg.push('بلا عدّاد حي');
+  if(s.day!=null&&s.month!=null){const avg=s.month/30;if(s.day>avg*1.2)pos.push('زيارات نامية');else if(s.day<avg*0.5&&s.month>0)neg.push('زيارات هادئة اليوم');else pos.push('زيارات مستقرة');}
+  if(s.earnings>0)pos.push('يحقق أرباحًا');else neg.push('بلا أرباح بعد');
+  if(s.products)pos.push(s.products+' منتجًا');else if(s.pages)pos.push('محتوى منشور ('+s.pages+')');else neg.push('عمق المحتوى غير مؤكد');
+  if(s.indexed===true)pos.push('مفهرس في جوجل');else if(s.indexed===false)neg.push('غير مفهرس بعد');
+  return {pos:pos,neg:neg};};
  const rk=all.slice().sort((a,b)=>vv(b.visits)-vv(a.visits));
  const rank='<div class="sec"><h2>ترتيب الظهور (بحسب الزيارات الحقيقية)</h2><div class="card">'+rk.map((s,i)=>'<div class="top" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>'+(s.visits==null?'-':(i+1))+'. <a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+'</a> '+u(s)+'</span><span style="white-space:nowrap"><span class="badge '+(s.visits==null?'':'up')+'">'+(s.visits==null?(s.counter==='on'?'عدّاد مثبت، بانتظار الزيارات':'لا بيانات'):s.visits)+'</span> <small style="color:var(--mut)">'+(s.day==null?'':'اليوم '+s.day+' · ')+'$'+(s.earnings==null?0:s.earnings)+'</small></span></div>').join('')+'</div></div>';
- root.innerHTML=rank+d.groups.map(g=>'<div class="sec"><h2>'+g.name+'</h2><div class="psum"><div>الزيارات<b class="n">'+(g.visits==null?'لا بيانات':g.visits)+'</b>'+(g.visits_note||'')+'</div><div>النمو (يوم / أسبوع / شهر)<b>'+gr(d,g.name)+'</b></div><div>مستوى الظهور<b>'+g.vis+'</b></div></div><div class="psum"><div>مطلوب منك<b>'+L(g.needs)+'</b></div><div>متوقف<b>'+L(g.stopped)+'</b></div><div>قيد العمل<b>'+L(g.doing)+'</b></div></div><div class="grid">'+g.sites.map(s=>
+ const groups=d.groups.map(g=>'<div class="sec"><h2>'+g.name+'</h2><div class="psum"><div>الزيارات<b class="n">'+(g.visits==null?'لا بيانات':g.visits)+'</b>'+(g.visits_note||'')+'</div><div>النمو (يوم / أسبوع / شهر)<b>'+gr(d,g.name)+'</b></div><div>مستوى الظهور<b>'+g.vis+'</b></div></div><div class="psum"><div>مطلوب منك<b>'+L(g.needs)+'</b></div><div>متوقف<b>'+L(g.stopped)+'</b></div><div>قيد العمل<b>'+L(g.doing)+'</b></div></div><div class="grid">'+g.sites.map(s=>
  '<div class="card"><div class="top"><a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+'</a><span class="badge '+s.status+'">'+(s.status==='up'?'يعمل':'متوقف')+'</span></div><div style="margin-top:2px">'+u(s)+'</div>'+
- '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr))"><div>منذ بدء العد'+f(s.visits,s.visits_note?'<small>'+s.visits_note+'</small>':'')+'</div><div>اليوم'+f(s.day)+'</div><div>آخر ٣٠ يومًا'+f(s.month)+'</div><div>الأرباح'+(s.earnings==null?'<b class="nd">لا بيانات</b>':'<b>$'+s.earnings+'</b>'+(s.earnings_note?'<small>'+s.earnings_note+'</small>':''))+'</div><div>صفحات'+f(s.pages,s.pages_note?'<small>'+s.pages_note+'</small>':'')+'</div></div>'+
- '<div class="pr">'+s.progress+'</div><div class="bar"><i style="width:'+s.pct+'%"></i></div></div>').join('')+'</div></div>').join('');
-});}
+ '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(105px,1fr))"><div>منذ بدء العد'+f(s.visits,s.visits_note?'<small>'+s.visits_note+'</small>':'')+'</div><div>اليوم'+f(s.day)+'</div><div>آخر ٣٠ يومًا'+f(s.month)+'</div><div>الأرباح'+(s.earnings==null?'<b class="nd">لا بيانات</b>':'<b>$'+s.earnings+'</b>'+(s.earnings_note?'<small>'+s.earnings_note+'</small>':''))+'</div><div>'+(s.products?'نماذج<b>'+s.products+'</b>':'صفحات'+f(s.pages,s.pages_note?'<small>'+s.pages_note+'</small>':''))+'</div></div>'+
+ '<div class="pr">'+s.progress+'</div><div class="bar"><i style="width:'+s.pct+'%"></i></div>'+(s.tasks&&s.tasks.length?'<div class="pr" style="margin-top:6px">مهام مفتوحة: '+s.tasks.join(' · ')+'</div>':'')+(x=>typeof x==='string'?'<div class="pr" style="margin-top:6px">'+x+'</div>':'<div class="pr" style="margin-top:6px">'+(x.pos.length?'<span style="color:var(--ok)">قوة: '+x.pos.join('، ')+'</span>':'')+(x.pos.length&&x.neg.length?' · ':'')+(x.neg.length?'<span style="color:var(--bad)">ضعف: '+x.neg.join('، ')+'</span>':'')+'</div>')(sw(s))+'</div>').join('')+'</div></div>').join('');
+ let chart='';
+ if(d.series&&d.series.length){const mx=Math.max.apply(null,d.series.map(x=>x.visits).concat([1]));
+  chart='<div class="sec"><h2>حركة الزيارات — آخر ٣٠ يومًا</h2><div class="card"><div class="chart">'+d.series.map(x=>'<i style="height:'+Math.max(2,Math.round(x.visits/mx*100))+'%" title="'+x.day+': '+x.visits+'"></i>').join('')+'</div><div class="chartlbl"><span>'+d.series[0].day+'</span><span>'+d.series[d.series.length-1].day+' · الإجمالي '+d.series.reduce((a,x)=>a+x.visits,0)+'</span></div></div></div>';}
+ const tops='<div class="card"><h2 style="margin-top:0">أفضل ٣ صفحات زيارة</h2>'+(d.top_pages||[]).map(p=>'<div class="mini"><span>'+p.label+' <span class="u" dir="ltr">'+p.path+'</span></span><b>'+p.visits+'</b></div>').join('')+'</div>';
+ const refs='<div class="card"><h2 style="margin-top:0">مصادر الزيارات (٣٠ يومًا)</h2>'+(d.referrers||[]).map(r=>'<div class="mini"><span>'+r.name+'</span><b>'+r.visits+'</b></div>').join('')+'</div>';
+ const locs='<div class="card"><h2 style="margin-top:0">الدول (٣٠ يومًا)</h2>'+(d.locations||[]).map(r=>'<div class="mini"><span>'+r.name+'</span><b>'+r.visits+'</b></div>').join('')+'</div>';
+ const insights='<div class="sec"><div class="cols3">'+tops+refs+locs+'</div></div>';
+ const decSum=(d.series||[]).filter(x=>x.day>='2026-12-01').reduce((a,x)=>a+x.visits,0);
+ const gl=d.goals||{};
+ const gbar=(cur,goal)=>'<div class="goalbar"><i style="width:'+(goal?Math.min(100,Math.round(cur/goal*100)):0)+'%"></i></div><div class="kv">'+(goal?cur+' / '+goal+' ('+Math.round(cur/goal*100)+'%)':'الحالي: '+cur+' — لم يُحدَّد الهدف بعد')+'</div>';
+ const goals='<div class="sec"><h2>أهداف الشهر</h2><div class="cols3" style="grid-template-columns:1fr"><div class="card"><div class="mini"><span>هدف زيارات ديسمبر</span><b>'+(gl.visits_month||'—')+'</b></div>'+gbar(decSum,gl.visits_month)+'</div><div class="card"><div class="mini"><span>هدف أرباح ديسمبر</span><b>'+(gl.earnings_month?'$'+gl.earnings_month:'—')+'</b></div>'+gbar(earn.total,gl.earnings_month)+'</div><div class="card"><div class="mini"><span>تغريدات اليوم</span><b>'+(d.tweets_today==null?'—':d.tweets_today)+'</b></div><div class="kv">تُحدَّث يدويًا من مدير غرفة العمليات</div></div></div></div>';
+ const stName={working:'شغال',idle:'خامل',stopped:'متوقف'};
+ const agents='<div class="sec"><h2>الوكلاء</h2><div class="grid">'+(ag.agents||[]).map(a=>'<div class="card agent"><div class="top"><span style="font-weight:600">'+a.name+'</span><span class="badge st-'+(a.status||'idle')+'">'+(stName[a.status]||a.status||'خامل')+'</span></div><div class="role">'+a.role+'</div>'+(a.last?'<div class="last">آخر إنجاز: '+a.last+(a.last_at?' · '+a.last_at:'')+'</div>':'')+'</div>').join('')+'</div></div>';
+ const sugg='<div class="sec"><h2>مهام مقترحة</h2><div class="card">'+(sg.suggestions&&sg.suggestions.length?sg.suggestions.map(x=>'<div class="mini"><span>'+x.text+'</span><b>'+x.date+'</b></div>').join(''):'<div class="pr">لا اقتراحات حاليًا — تصل من مدير غرفة العمليات للموافقة أو الرفض.</div>')+'</div></div>';
+ const notes='<div class="sec"><h2>ملاحظاتي</h2><div class="card"><textarea id="notes" placeholder="اكتب ملاحظاتك هنا — تُحفظ على جهازك فقط"></textarea></div></div>';
+ root.innerHTML=rank+groups+chart+insights+goals+agents+sugg+notes;
+ const nb=document.getElementById('notes');nb.value=localStorage.getItem('ops-notes')||'';
+ nb.addEventListener('input',()=>localStorage.setItem('ops-notes',nb.value));
+ });}
 load();setInterval(load,300000);document.getElementById('rf').onclick=load;
+document.getElementById('pdfbtn').onclick=()=>window.print();
 </script></body></html>
