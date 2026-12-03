@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T03:52:48+02:00",
-  "updated_label": "2026-12-03 03:52 (القاهرة)",
+  "updated": "2026-12-03T03:54:39+02:00",
+  "updated_label": "2026-12-03 03:54 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
     "total_visits": 244,
@@ -27,7 +27,9 @@
           "products": 320,
           "tasks": [
             "توحيد السعر النهائي (بانتظار الرقم المعتمد)"
-          ]
+          ],
+          "speed_s": 0.08,
+          "indexed": true
         },
         {
           "name": "المتجر العربي",
@@ -46,7 +48,9 @@
           "products": 320,
           "tasks": [
             "توحيد السعر النهائي (بانتظار الرقم المعتمد)"
-          ]
+          ],
+          "speed_s": 0.09,
+          "indexed": true
         },
         {
           "name": "مدونة نماذج عقود جاهزة",
@@ -63,7 +67,9 @@
           "earnings": 0,
           "earnings_note": "إعلانات غير مفعّلة بعد",
           "pages_note": "منشورات",
-          "tasks": []
+          "tasks": [],
+          "speed_s": 0.25,
+          "indexed": null
         },
         {
           "name": "محامي عقود للسعودية",
@@ -81,7 +87,9 @@
           "earnings": 0,
           "tasks": [
             "استكمال الأرشفة ورفع الظهور"
-          ]
+          ],
+          "speed_s": 0.07,
+          "indexed": true
         }
       ],
       "visits": 68,
@@ -117,7 +125,9 @@
           "month": 24,
           "earnings": 0,
           "earnings_note": "إعلانات غير مفعّلة بعد",
-          "tasks": []
+          "tasks": [],
+          "speed_s": 0.39,
+          "indexed": null
         },
         {
           "name": "بنود العقود",
@@ -133,7 +143,9 @@
           "month": 16,
           "earnings": 0,
           "earnings_note": "إعلانات غير مفعّلة بعد",
-          "tasks": []
+          "tasks": [],
+          "speed_s": 0.34,
+          "indexed": null
         },
         {
           "name": "مدونات github.io (المكتبة والأدلة)",
@@ -152,7 +164,9 @@
           "earnings_note": "إعلانات غير مفعّلة بعد",
           "tasks": [
             "مراجعة نصوص مستمرة"
-          ]
+          ],
+          "speed_s": 0.08,
+          "indexed": true
         },
         {
           "name": "مدونة محامي عقود",
@@ -171,7 +185,9 @@
           "earnings_note": "إعلانات غير مفعّلة بعد",
           "tasks": [
             "مقالات جديدة دوريًا"
-          ]
+          ],
+          "speed_s": 0.07,
+          "indexed": true
         }
       ],
       "visits": 167,
@@ -205,7 +221,9 @@
           "earnings": 0,
           "earnings_note": "إعلانات غير مفعّلة بعد",
           "pages_note": "منشورات",
-          "tasks": []
+          "tasks": [],
+          "speed_s": 0.39,
+          "indexed": null
         }
       ],
       "visits": 3,
@@ -237,7 +255,9 @@
           "pages_note": "منشورات",
           "tasks": [
             "تحديث الروابط بعد إعادة التسمية"
-          ]
+          ],
+          "speed_s": 0.16,
+          "indexed": null
         },
         {
           "name": "مخالب وشوارب",
@@ -254,7 +274,9 @@
           "earnings": 0,
           "earnings_note": "إعلانات غير مفعّلة بعد",
           "pages_note": "منشورات",
-          "tasks": []
+          "tasks": [],
+          "speed_s": 0.17,
+          "indexed": null
         }
       ],
       "visits": 6,
@@ -649,7 +671,7 @@
     }
   ],
   "development": {
-    "pct": 84,
+    "pct": 89,
     "method": "متوسط نسب إنجاز خمسة مكونات",
     "parts": [
       {
@@ -659,12 +681,12 @@
       },
       {
         "label": "عدّادات زيارات مركّبة",
-        "have": 10,
+        "have": 11,
         "total": 11
       },
       {
-        "label": "مفهرسة في Search Console (مؤكد)",
-        "have": 3,
+        "label": "مؤكدة في Search Console",
+        "have": 5,
         "total": 11
       },
       {
