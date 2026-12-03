@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-03T03:36:57+02:00",
-  "updated_label": "2026-12-03 03:36 (القاهرة)",
+  "updated": "2026-12-03T03:42:42+02:00",
+  "updated_label": "2026-12-03 03:42 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
-    "total_visits": 243,
+    "total_visits": 244,
     "scope": "كل العدّادات، كل الفترة"
   },
   "groups": [
@@ -14,12 +14,16 @@
           "name": "المتجر الإنجليزي",
           "url": "https://en.arabiccontracts.com",
           "status": "up",
-          "visits": 6,
+          "visits": 7,
           "pages": null,
           "progress": "٧ دبابيس بنترست تشير له · طلب CheckShop قيد المراجعة",
           "pct": 45,
           "counter": "on",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 2,
+          "month": 7,
+          "earnings": 0,
+          "earnings_note": "عبر Payhip"
         },
         {
           "name": "المتجر العربي",
@@ -30,19 +34,11 @@
           "progress": "يعمل · عدّاد مستقل مؤكد",
           "pct": 45,
           "counter": "on",
-          "visits_note": "عدّاد مستقل (مؤكد)"
-        },
-        {
-          "name": "المتجر العربي (github.io)",
-          "url": "https://contract-attorney-site.github.io/contract-templates-ar/",
-          "status": "up",
-          "visits": null,
-          "visits_note": "يحوّل الآن إلى المتجر العربي الجديد (arabiccontracts.com)",
-          "pages": 12,
-          "pages_note": "في خريطة الموقع",
-          "progress": "خريطة الموقع منشورة · ١٢ صفحة",
-          "pct": 60,
-          "counter": "on"
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 4,
+          "month": 21,
+          "earnings": 0,
+          "earnings_note": "عبر Payhip"
         },
         {
           "name": "الموقع الرسمي",
@@ -52,7 +48,10 @@
           "pages": null,
           "progress": "يعمل لكنه بطيء الاستجابة · الاستضافة لدى طرف خارجي (لا عدّاد متاح)",
           "pct": 40,
-          "counter": "none"
+          "counter": "none",
+          "day": null,
+          "month": null,
+          "earnings": 0
         },
         {
           "name": "مدونة نماذج عقود جاهزة",
@@ -63,7 +62,11 @@
           "progress": "آخر نشر ١ ديسمبر",
           "pct": 35,
           "counter": "on",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 5,
+          "month": 11,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         },
         {
           "name": "محامي عقود للسعودية",
@@ -75,10 +78,13 @@
           "progress": "يعمل · عدّاد مستقل مؤكد",
           "pct": 50,
           "counter": "on",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 29,
+          "month": 29,
+          "earnings": 0
         }
       ],
-      "visits": 67,
+      "visits": 68,
       "visits_note": "مجموع المؤكد فقط",
       "vis": "٧ دبابيس بنترست + ١٢ صفحة في خريطة الموقع. الفهرسة: لا بيانات",
       "needs": [
@@ -106,7 +112,11 @@
           "progress": "نفس المدونة التي يحوّل لها abdelaziz55555.blogspot.com · عدّاد مثبت",
           "pct": 30,
           "counter": "on",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 8,
+          "month": 24,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         },
         {
           "name": "بنود العقود",
@@ -117,7 +127,11 @@
           "progress": "يعمل",
           "pct": 25,
           "counter": "on",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 10,
+          "month": 16,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         },
         {
           "name": "مدونة ووردبريس",
@@ -127,7 +141,11 @@
           "pages": null,
           "progress": "لا عدّاد: يحتاج دخولك إلى ووردبريس",
           "pct": 25,
-          "counter": "blocked"
+          "counter": "blocked",
+          "day": null,
+          "month": null,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         },
         {
           "name": "مدونات github.io (المكتبة والأدلة)",
@@ -139,7 +157,11 @@
           "pages_note": "في خريطة الموقع",
           "progress": "٨ من ٨ صفحات مفحوصة تعمل",
           "pct": 55,
-          "counter": "on"
+          "counter": "on",
+          "day": 2,
+          "month": 109,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         },
         {
           "name": "مدونة محامي عقود",
@@ -151,7 +173,11 @@
           "progress": "عدّاد مؤكد لصفحات المقالات",
           "pct": 35,
           "counter": "on",
-          "visits_note": "صفحات المقالات (مؤكد)"
+          "visits_note": "صفحات المقالات (مؤكد)",
+          "day": 0,
+          "month": 18,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         }
       ],
       "visits": 167,
@@ -178,8 +204,12 @@
           "pages": null,
           "progress": "آخر نشر ٣٠ نوفمبر",
           "pct": 30,
-          "counter": "none",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "counter": "on",
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 0,
+          "month": 3,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         }
       ],
       "visits": 3,
@@ -203,7 +233,11 @@
           "progress": "أول دليل منشور ٢ ديسمبر",
           "pct": 15,
           "counter": "none",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "visits_note": "عدّاد تاريخي (إعادة التركيب جارية)",
+          "day": 1,
+          "month": 3,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         },
         {
           "name": "مخالب وشوارب",
@@ -213,8 +247,12 @@
           "pages": null,
           "progress": "أول دليل منشور ٢ ديسمبر",
           "pct": 15,
-          "counter": "none",
-          "visits_note": "عدّاد مستقل (مؤكد)"
+          "counter": "on",
+          "visits_note": "عدّاد مستقل (مؤكد)",
+          "day": 0,
+          "month": 3,
+          "earnings": 0,
+          "earnings_note": "إعلانات غير مفعّلة بعد"
         }
       ],
       "visits": 6,
@@ -226,74 +264,6 @@
         "عدّادات مثبتة"
       ],
       "visits_note": "مجموع المؤكد فقط"
-    },
-    {
-      "name": "الحسابات الاجتماعية",
-      "sites": [
-        {
-          "name": "بنترست contractattorney200",
-          "url": "https://www.pinterest.com/contractattorney200/",
-          "status": "up",
-          "visits": null,
-          "pages": 7,
-          "pages_note": "دبابيس",
-          "progress": "٧ دبابيس حية",
-          "pct": 50,
-          "counter": "none"
-        },
-        {
-          "name": "Substack",
-          "url": "https://contractattorney.substack.com/",
-          "status": "up",
-          "visits": null,
-          "pages": null,
-          "progress": "إحصاءات المنصة الداخلية فقط (لا يقبل عدّاد خارجي)",
-          "pct": 20,
-          "counter": "blocked"
-        },
-        {
-          "name": "X @contractattorny",
-          "url": "https://x.com/contractattorny",
-          "status": "up",
-          "visits": null,
-          "pages": null,
-          "progress": "الصفحة تفتح · تسجيل المتجر ينتظرك",
-          "pct": 25,
-          "counter": "none"
-        },
-        {
-          "name": "إنستغرام",
-          "url": "https://www.instagram.com/contractattorney200/",
-          "status": "up",
-          "visits": null,
-          "pages": null,
-          "progress": "الصفحة تفتح",
-          "pct": 20,
-          "counter": "none"
-        },
-        {
-          "name": "تيك توك",
-          "url": "https://www.tiktok.com/@contractattorney200",
-          "status": "up",
-          "visits": null,
-          "pages": null,
-          "progress": "الصفحة تفتح",
-          "pct": 15,
-          "counter": "none"
-        }
-      ],
-      "visits": null,
-      "vis": "٧ دبابيس على بنترست. بقية الحسابات: لا بيانات",
-      "needs": [
-        "دخول LinkedIn",
-        "جلسة X للمتجر"
-      ],
-      "stopped": [],
-      "doing": [
-        "ألغاز ومنشورات المكتبة على X",
-        "٧ دبابيس على بنترست"
-      ],
-      "visits_note": ""
     }
   ],
   "history": [
@@ -624,6 +594,84 @@
         "مدونات القطط والكلاب": 6,
         "الحسابات الاجتماعية": null
       }
+    },
+    {
+      "t": "2026-12-03T03:41:56+02:00",
+      "verified": true,
+      "total": 244,
+      "sites": {
+        "المتجر الإنجليزي": 7,
+        "المتجر العربي": 21,
+        "الموقع الرسمي": null,
+        "مدونة نماذج عقود جاهزة": 11,
+        "محامي عقود للسعودية": 29,
+        "محام عقود (articles.arabiccontracts.com)": 24,
+        "بنود العقود": 16,
+        "مدونة ووردبريس": null,
+        "مدونات github.io (المكتبة والأدلة)": 109,
+        "مدونة محامي عقود": 18,
+        "المستثمر الصغير": 3,
+        "Paws and Whiskers Guide": 3,
+        "مخالب وشوارب": 3
+      },
+      "projects": {
+        "المتاجر والخدمات": 68,
+        "المدونات القانونية": 167,
+        "المستثمر الصغير": 3,
+        "مدونات القطط والكلاب": 6
+      }
     }
-  ]
+  ],
+  "development": {
+    "pct": 78,
+    "method": "متوسط نسب إنجاز خمسة مكونات",
+    "parts": [
+      {
+        "label": "مواقع لايف",
+        "have": 13,
+        "total": 13
+      },
+      {
+        "label": "عدّادات زيارات مركّبة",
+        "have": 10,
+        "total": 13
+      },
+      {
+        "label": "مفهرسة في Search Console (مؤكد)",
+        "have": 3,
+        "total": 13
+      },
+      {
+        "label": "مدونات نشطة بنشر مؤكد",
+        "have": 8,
+        "total": 9
+      },
+      {
+        "label": "متاجر تعمل بمنتجات منشورة",
+        "have": 2,
+        "total": 2
+      }
+    ],
+    "content_note": "128 صفحة ومقالًا في خرائط مواقع مؤكدة · 320 منتجًا نشطًا في Payhip"
+  },
+  "earnings": {
+    "total": 0,
+    "currency": "USD",
+    "updated": "2026-12-03T03:42:42+02:00",
+    "sources": [
+      {
+        "name": "Payhip",
+        "amount": 0
+      },
+      {
+        "name": "Ko-fi",
+        "amount": 0
+      },
+      {
+        "name": "Digistore24",
+        "amount": 0
+      }
+    ],
+    "note": "تُحدَّث عند كل عملية بيع مُبلَّغة من وكيل المتجر"
+  }
 }
