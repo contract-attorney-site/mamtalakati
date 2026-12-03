@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-03T04:05:26+02:00",
-  "updated_label": "2026-12-03 04:05 (القاهرة)",
+  "updated": "2026-12-03T04:10:39+02:00",
+  "updated_label": "2026-12-03 04:10 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
     "total_visits": 244,
@@ -710,7 +710,7 @@
         "total": 2
       }
     ],
-    "content_note": "155 صفحة ومقالًا مؤكدًا · 320 منتجًا نشطًا في Payhip"
+    "content_note": "249 مقالًا في 7 مدونات · 295 بطاقة منتج عربية + 8 إنجليزية · 125+ صفحة في خرائط المواقع"
   },
   "earnings": {
     "total": 0,
@@ -925,7 +925,7 @@
   ],
   "goals": {
     "visits_month": null,
-    "earnings_month": null
+    "earnings_month": 1000
   },
   "kofi_subscribers": 0,
   "tweets_today": 2,
@@ -958,6 +958,25 @@
     {
       "hour": 1,
       "hits": 11
+    }
+  ],
+  "worst_page": {
+    "path": "/study-tips-students",
+    "note": "11 ← 0 زيارة (٣ أيام × ٣ أيام) — من تحليل الصفحات العشر الأعلى زيارة فقط، تغطية جزئية"
+  },
+  "articles_week": 33,
+  "indexed_known": [
+    {
+      "site": "الرئيسي contract-attorney-site.github.io",
+      "urls": 46
+    },
+    {
+      "site": "sa.arabiccontracts.com",
+      "urls": 71
+    },
+    {
+      "site": "blog.arabiccontracts.com",
+      "urls": 11
     }
   ]
 }
