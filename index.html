@@ -129,13 +129,13 @@ function load(){
  const gr=(d,n)=>{const H=d.history,last=H[H.length-1],now=new Date(last.t);const one=days=>{const t=H.filter(x=>(now-new Date(x.t))/864e5>=days).pop();if(!t||t.projects[n]==null||last.projects[n]==null)return 'لا بيانات بعد';const a=t.projects[n],b=last.projects[n];return a?((b-a)/a*100).toFixed(0)+'%':'+'+(b-a)};return one(1)+' / '+one(7)+' / '+one(30)};
  const f=(v,n)=>v==null?'<b class="nd">لا بيانات</b>':'<b>'+v+'</b>'+(n?n:'');
  const u=s=>'<a class="u" href="'+s.url+'" target="_blank" rel="noopener" dir="ltr">'+s.url.replace(/^https?:\/\//,'')+'</a>';
+ const icons={'المتجر العربي':'🛒','المتجر الإنجليزي':'🛍️','محامي عقود للسعودية':'⚖️','محام عقود (articles.arabiccontracts.com)':'⚖️','بنود العقود':'📜','مدونة نماذج عقود جاهزة':'📄','مدونات github.io (المكتبة والأدلة)':'📚','مدونة محامي عقود':'✍️','المستثمر الصغير':'💰','Furry Family Guide':'🐾','مخالب وشوارب':'🐾'};
  const sw=s=>{
   if(s.sw) return s.sw;
   const pos=[],neg=[];
   if(s.counter==='on')pos.push('عدّاد مؤكد');else neg.push('بلا عدّاد حي');
   if(s.day!=null&&s.month!=null){const avg=s.month/30;if(s.day>avg*1.2)pos.push('زيارات نامية');else if(s.day<avg*0.5&&s.month>0)neg.push('زيارات هادئة اليوم');else pos.push('زيارات مستقرة');}
   if(s.earnings>0)pos.push('يحقق أرباحًا');else neg.push('بلا أرباح بعد');
- const icons={'المتجر العربي':'🛒','المتجر الإنجليزي':'🛍️','محامي عقود للسعودية':'⚖️','محام عقود (articles.arabiccontracts.com)':'⚖️','بنود العقود':'📜','مدونة نماذج عقود جاهزة':'📄','مدونات github.io (المكتبة والأدلة)':'📚','مدونة محامي عقود':'✍️','المستثمر الصغير':'💰','Furry Family Guide':'🐾','مخالب وشوارب':'🐾'};
   if(s.products)pos.push(s.products+' منتجًا');else if(s.pages)pos.push('محتوى منشور ('+s.pages+')');else neg.push('عمق المحتوى غير مؤكد');
   if(s.indexed===true)pos.push('مفهرس في جوجل');else if(s.indexed===false)neg.push('غير مفهرس بعد');else neg.push('الأرشفة غير مؤكدة');
   return {pos:pos,neg:neg};};
