@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T03:54:39+02:00",
+  "updated": "2026-12-03T03:54:59+02:00",
   "updated_label": "2026-12-03 03:54 (القاهرة)",
   "notes": "الحالة: فحص مباشر للرابط. الزيارات: من GoatCounter فقط حيث يوجد عدّاد. الصفحات المفهرسة: لا نملك مصدراً موثوقاً بعد (يحتاج Search Console).",
   "goatcounter": {
@@ -918,5 +918,7 @@
     "earnings_month": null
   },
   "kofi_subscribers": 0,
-  "tweets_today": null
+  "tweets_today": 2,
+  "tweets_total": 4241,
+  "tweets_program": 109
 }
