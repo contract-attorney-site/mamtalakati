@@ -14,7 +14,7 @@ function build(){
  document.getElementById("xq").oninput=e=>{q=e.target.value.trim();list()};
  filt();list();
 }
-function filt(){const el=document.getElementById("xf");el.innerHTML=[["all","الكل"],...Object.entries(L).filter(([k])=>k!="done"&&k!="cancelled"&&k!="closed")].map(([k,v])=>'<button data-k="'+k+'" class="'+(k==f?"on":"")+'">'+v+'</button>').join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{f=b.dataset.k;filt();list()})}
+function filt(){const el=document.getElementById("xf");el.innerHTML=[["all","الكل"],...Object.entries(L).filter(([k])=>k!="done"&&k!="cancelled"&&k!="closed"&&k!="unknown")].map(([k,v])=>'<button data-k="'+k+'" class="'+(k==f?"on":"")+'">'+v+'</button>').join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{f=b.dataset.k;filt();list()})}
 function list(){const r=D.tasks.filter(t=>t.status!="done"&&t.status!="cancelled"&&t.status!="closed"&&(f=="all"||t.status==f)&&(!q||t.title.includes(q)||String(t.n)==q));
  document.getElementById("xl").innerHTML=r.map(t=>'<div class="xt"><span class="xn">مهمة '+t.n+'</span><span class="xtt">'+esc(t.title)+'</span><span class="xb s-'+t.status+'">'+L[t.status]+'</span></div>').join("")||'<div class="pr">لا نتائج</div>'}
 Promise.all([fetch("ops_tasks.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()),fetch("counts.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).catch(()=>({}))]).then(([d,cn])=>{D=d;D.cn=cn;
