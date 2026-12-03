@@ -113,6 +113,7 @@ function load(){
  document.getElementById('devbox').innerHTML='<div class="devwrap"><div class="gauge" style="--p:'+dev.pct+'"><span>'+dev.pct+'%</span></div><div style="flex:1"><span style="font-size:13px;color:var(--mut)">مستوى التطور · '+dev.method+'</span><div class="kv">'+dev.parts.map(p=>p.label+': <b>'+p.have+'/'+p.total+'</b>').join('<br>')+'<br>'+dev.content_note+'</div></div></div>';
  document.getElementById('earnbox').innerHTML='<b class="earnread">$'+earn.total+'</b><span style="font-size:12px;color:var(--mut)">الأرباح (إجمالي المصادر)</span><div class="kv">'+earn.sources.map(x=>x.name+': <b>$'+x.amount+'</b>').join('<br>')+'مشتركو Ko-fi: <b>'+(d.kofi_subscribers==null?'—':d.kofi_subscribers)+'</b><br>'+earn.note+'</div>';
  let all=d.groups.flatMap(g=>g.sites);
+ const wg0=(stt&&stt.week_goal)||null; const dimTags=wg0&&wg0.tags&&wg0.tags.length?wg0.tags:null;
  s1.textContent=all.length;s2.textContent=all.filter(s=>s.status==='up').length;s3.textContent=d.goatcounter.total_visits;
  const gr=(d,n)=>{const H=d.history,last=H[H.length-1],now=new Date(last.t);const one=days=>{const t=H.filter(x=>(now-new Date(x.t))/864e5>=days).pop();if(!t||t.projects[n]==null||last.projects[n]==null)return 'لا بيانات بعد';const a=t.projects[n],b=last.projects[n];return a?((b-a)/a*100).toFixed(0)+'%':'+'+(b-a)};return one(1)+' / '+one(7)+' / '+one(30)};
  const f=(v,n)=>v==null?'<b class="nd">لا بيانات</b>':'<b>'+v+'</b>'+(n?n:'');
@@ -147,7 +148,7 @@ function load(){
  const firstSale=d.first_sale;
  const saleBox=firstSale?'<div class="flashcard earn">🎉 أول مبيعة! <b>'+firstSale.product+'</b> · '+firstSale.time+'</div>':'<div class="flashcard off">🛎️ بانتظار أول مبيعة — تُحدَّث يدويًا من مدير الغرفة عند أول معاملة Payhip (لا يوجد API عام مجاني للقراءة المباشرة).</div>';
  const emBox=stt.emergency?'<div class="flashcard static-warn">🛑 وضع الطوارئ مفعّل — إيقاف كل النشر ساري الآن</div>':'<div class="flashcard off">وضع الطوارئ (إيقاف كل النشر): غير مفعّل — يُفعّل من مدير الغرفة.</div>';
- const wg=stt.week_goal; const dimTags=wg&&wg.tags&&wg.tags.length?wg.tags:null;
+ const wg=wg0;
  const focusBox=wg?'<div class="flashcard focus">🎯 وضع التركيز — هدف الأسبوع: '+wg.text+' (المهام غير المرتبطة مظللة)</div>':'';
  const warn=[];all.forEach(x=>{if(x.month>=10&&x.day!=null&&x.day<0.5*x.month/30)warn.push(x.name+': زيارات اليوم '+x.day+' مقابل متوسط '+(x.month/30).toFixed(1)+' يوميًا')});
  const riskBox='<div class="card"><h2 style="margin-top:0">⚠️ مخاطر وتنبيهات حالة</h2>'+(d.risks||[]).map(r=>'<div class="mini"><span>'+r.text+'</span><b>'+r.level+'</b></div>').join('')+(warn.length?warn.map(w=>'<div class="mini warnline"><span>📉 '+w+'</span></div>').join(''):'<div class="pr">لا انخفاضات حادة اليوم عن المتوسط.</div>')+'</div>';
